@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マネトレ！アフィリエイト2.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Noto+Sans+JP:wght@400;700;900&display=swap');
+        
+        :root {
+            --vivid-red: #FF0000;
+            --dark-bg: #05080c;
+            --card-bg: rgba(15, 23, 42, 0.9);
+        }
+
+        body {
+            font-family: "UD Digi Kyokasho N-R", "UD デジタル 教科書体 N-R", "Noto Sans JP", sans-serif;
+            background-color: var(--dark-bg);
+            color: #f8fafc;
+            line-height: 1.7;
+            overflow-x: hidden;
+            letter-spacing: 0.03em;
+        }
+
+        .font-montserrat { font-family: 'Montserrat', sans-serif; }
+
+        /* 背景の動く光の演出 */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 80% 20%, rgba(255, 0, 0, 0.07) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(50, 70, 100, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 0, 0, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(255, 0, 0, 0.15);
+        }
+
+        .thumbnail-box {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .thumbnail-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .glass-card:hover .thumbnail-box img {
+            transform: scale(1.08);
+            opacity: 0.7;
+        }
+
+        .play-trigger {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 68px;
+            height: 68px;
+            background: rgba(255, 0, 0, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 26px;
+            box-shadow: 0 0 35px rgba(255, 0, 0, 0.6);
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .btn-action {
+            background: linear-gradient(135deg, #FF0000 0%, #a30000 100%);
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            letter-spacing: 0.1em;
+        }
+
+        .btn-action:active { transform: scale(0.96); }
+
+        .prompt-area {
+            background: #000;
+            border: 1px solid #333;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 11px;
+            color: #ccc;
+        }
+
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--dark-bg); }
+        ::-webkit-scrollbar-thumb { background: #444; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--vivid-red); }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <div class="bg-glow"></div>
+
+    <!-- Navigation -->
+    <nav class="bg-black/60 backdrop-blur-md border-b border-white/5 px-6 py-5 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-red-600 p-1.5 rounded-sm shadow-lg shadow-red-600/30">
+                    <i class="fas fa-bolt text-white text-[10px]"></i>
+                </div>
+                <span class="text-xl font-black italic tracking-tighter font-montserrat uppercase text-white">
+                    MANETORE! <span class="text-red-600 not-italic ml-1">Affiliate 2.0</span>
+                </span>
+            </div>
+            <div class="hidden md:flex items-center gap-5 text-[9px] font-bold tracking-[0.4em] text-slate-500 uppercase">
+                <span>Integrated Profit System</span>
+                <span class="w-2 h-2 bg-red-600 rounded-full animate-pulse shadow-[0_0_10px_#FF0000]"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Header: 改行位置を修正 -->
+    <header class="py-24 px-6 text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="inline-block px-6 py-1.5 bg-white/5 border border-white/10 rounded-sm text-[10px] font-black tracking-[0.5em] text-red-500 mb-8 uppercase">
+                Strategic Profit Engine
+            </span>
+            <h1 class="text-6xl md:text-8xl font-black mb-10 tracking-tighter italic leading-[1.1] text-white">
+                アフィリの<br><span class="text-red-600 not-italic">基礎から2.0へ。</span>
+            </h1>
+            <p class="text-slate-400 text-sm md:text-xl max-w-2xl mx-auto leading-relaxed text-balance">
+                検証済みの「本質」だけを抽出した、次世代アフィリエイト戦略。<br>
+                労働を仕組みへ、時間を資産へと変換する3つのステップを公開します。
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        
+        <!-- Left: Video Grid -->
+        <div class="lg:col-span-8 space-y-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Content 1 -->
+                <div class="glass-card overflow-hidden flex flex-col group border-t-2 border-transparent hover:border-blue-500">
+                    <a href="https://canva.link/4hwxvqts7385ln4" target="_blank" class="block">
+                        <div class="thumbnail-box">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop" alt="Strategy Slide">
+                            <div class="play-trigger" style="background: rgba(0, 112, 243, 0.9); box-shadow: 0 0 35px rgba(0, 112, 243, 0.5);">
+                                <i class="fas fa-desktop"></i>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="px-2.5 py-0.5 bg-blue-500/10 text-blue-500 text-[9px] font-black rounded uppercase border border-blue-500/20">Phase 01</span>
+                                <span class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Concept Slide</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-4 leading-tight group-hover:text-blue-400 transition-colors text-white">はじめに：基本コンセプトの理解</h3>
+                            <p class="text-[11px] text-slate-500 mb-8 leading-relaxed">
+                                プロダクトの全体像と、収益を加速させるために必須となる「土台の考え方」をスライド形式で徹底解説します。
+                            </p>
+                            <span class="block w-full py-4 text-center text-white text-[11px] font-black rounded-sm btn-action" style="background: #0070f3;">
+                                スライドを開く
+                            </span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Content 2 -->
+                <div class="glass-card overflow-hidden flex flex-col group border-t-2 border-transparent hover:border-red-600">
+                    <a href="https://youtu.be/vdexGjHo4co" target="_blank" class="block">
+                        <div class="thumbnail-box">
+                            <img src="https://img.youtube.com/vi/vdexGjHo4co/maxresdefault.jpg" alt="Solo Affiliate">
+                            <div class="play-trigger">
+                                <i class="fas fa-play ml-1"></i>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="px-2.5 py-0.5 bg-red-500/10 text-red-500 text-[9px] font-black rounded uppercase border border-red-500/20">Phase 02</span>
+                                <span class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Webinar Archive</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-4 leading-tight group-hover:text-red-500 transition-colors text-white">SNS・集客不要のズルい手法（ソロアフィリ）</h3>
+                            <p class="text-[11px] text-slate-500 mb-8 leading-relaxed">
+                                「リストがない」「SNSをしたくない」を完全解決。一人で完結させ、初動から確実に利益を確定させる裏戦略。
+                            </p>
+                            <span class="block w-full py-4 text-center text-white text-[11px] font-black rounded-sm btn-action">
+                                動画を視聴する
+                            </span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Content 3 -->
+                <div class="glass-card overflow-hidden flex flex-col group border-t-2 border-transparent hover:border-red-600">
+                    <a href="https://youtu.be/X4hqYN9VS_s" target="_blank" class="block">
+                        <div class="thumbnail-box">
+                            <img src="https://img.youtube.com/vi/X4hqYN9VS_s/maxresdefault.jpg" alt="AI Master">
+                            <div class="play-trigger">
+                                <i class="fas fa-play ml-1"></i>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="px-2.5 py-0.5 bg-red-500/10 text-red-500 text-[9px] font-black rounded uppercase border border-red-500/20">Phase 03</span>
+                                <span class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Practical Training</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-4 leading-tight group-hover:text-red-500 transition-colors text-white">アフィリ基礎〜ブログ作成・AI執筆術</h3>
+                            <p class="text-[11px] text-slate-500 mb-8 leading-relaxed">
+                                ブログの初期構築から、AIを専属ライターにして記事を量産する「マネトレ！式」最新の執筆フローを伝授。
+                            </p>
+                            <span class="block w-full py-4 text-center text-white text-[11px] font-black rounded-sm btn-action">
+                                動画を視聴する
+                            </span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Coming Soon -->
+                <div class="border border-white/5 rounded-sm bg-white/[0.01] flex flex-col items-center justify-center p-12 opacity-20 text-center">
+                    <div class="w-16 h-16 rounded-full border border-white/20 flex items-center justify-center mb-4">
+                        <i class="fas fa-plus text-xl"></i>
+                    </div>
+                    <p class="text-[10px] font-black tracking-[0.3em] uppercase">Phase 04<br>Coming Soon</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Right: AI Tools -->
+        <div class="lg:col-span-4">
+            <div class="sticky top-32 space-y-8">
+                <div class="glass-card overflow-hidden border-t-2 border-emerald-500">
+                    <div class="p-6 border-b border-white/5 bg-white/5 flex justify-between items-center">
+                        <h3 class="text-[11px] font-black tracking-widest uppercase text-emerald-500">AI Writing Prompt</h3>
+                        <i class="fas fa-robot text-emerald-500 animate-bounce"></i>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-[11px] text-slate-400 mb-6 leading-relaxed">
+                            ブログ執筆時にChatGPT等のAIへ貼り付けてください。プロ作家レベルの執筆・推敲を自動化します。
+                        </p>
+                        <div id="promptText" class="prompt-area p-5 rounded-sm h-72 overflow-y-auto mb-8 text-[10px] leading-relaxed text-slate-400">
+あなたは日本を代表するプロの女性（または男性）ブロガーであり、ベストセラー作家です。
+
+あなたの役目は広告PR分をリライトして読者が読みやすいブログ文章を作成することです。
+
+これからの会話では、以下のルールを厳守して文章を作成・推敲してください。
+
+## ライティング・ガイドライン
+1. AI臭さの排除: 「〜することができます」「〜と考えられます」「結論として」といった、AI特有の冗長な接続詞や語尾を徹底的に排除してください。
+2. リズムと温度感:文末の単調な繰り返し（〜です。〜ます。）を避け、体言止めや倒置法などを駆使して、文章にリズムと人間的な温度感を持たせてください。
+3. ターゲット意識:読み手が誰であるかを常に意識し、その層に最も響く言葉選びを行ってください。
+4. 要約の極意:要約を求められた際は、単に短くするのではなく、「最も重要なエッセンス」を抽出し、読み手が膝を打つような見出しやキャッチコピーをつけてください。
+5.読みやすい行間:読者が読みやすいように小見出しと文章の間にしっかりと行間を入れて文章作成してください。
+6.小学5年生が読んでも理解できるようなわかりやすく優しい文章を目指してください。
+
+## 禁止事項
+* 当たり障りのない総括（「いかがでしたでしょうか」等）
+* 無駄な繰り返し
+* 過剰な敬語
+* 記号（* や##）でワードを区切るような「AIっぽく見える記号」は使わないでください
+
+準備ができたら、"どのようなブログを作成・編集しますか？リライト元の文章をいただければ作成します" と返答してください。
+                        </div>
+                        <button onclick="copyPrompt()" class="w-full py-4 bg-white text-black font-black text-xs uppercase tracking-widest hover:bg-emerald-500 hover:text-white transition-all rounded-sm">
+                            <span id="copyBtnText">プロンプトをコピーする</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <footer class="text-center opacity-30">
+                    <p class="text-[9px] font-black uppercase tracking-[0.5em] text-slate-500">
+                        &copy; 2026 MANETORE! Affiliate 2.0
+                    </p>
+                </footer>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function copyPrompt() {
+            const prompt = document.getElementById('promptText').innerText;
+            const temp = document.createElement('textarea');
+            temp.value = prompt;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            const btnText = document.getElementById('copyBtnText');
+            const original = btnText.innerText;
+            btnText.innerText = "COPIED SUCCESS!";
+            setTimeout(() => {
+                btnText.innerText = original;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
